@@ -42,7 +42,7 @@ nav a:focus-visible{outline-offset:-4px}
 .count b{display:block;font-size:34px;line-height:1.1;font-weight:800}
 .count span{font-size:14px}
 .when{font-size:17px;font-weight:700}
-.left{font-size:17px}.left b{font-size:30px;font-weight:900;padding:0 4px;font-variant-numeric:tabular-nums}
+.left{font-size:17px}.left b{display:block;font-size:26px;line-height:1.4;font-weight:900}
 .btn{display:inline-block;width:100%;border:0;border-radius:6px;background:var(--orange);color:#fff;font-family:inherit;font-weight:700;font-size:18px;line-height:1.4;padding:14px 20px;cursor:pointer;text-align:center;text-decoration:none}
 .btn:disabled{background:#DCE2EE;color:#5A6680;cursor:not-allowed}
 .btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
@@ -78,6 +78,7 @@ textarea{min-height:84px;resize:vertical}
 .priv summary{cursor:pointer;color:var(--navy);font-weight:700;padding:8px 0;list-style:none;text-decoration:underline}
 .priv ul{padding:0 0 10px 1.2em}
 .msg{padding:12px 14px;border-left:4px solid var(--bad);background:#FCEDEB;font-weight:600}
+.need{margin-top:16px}
 .note{padding:14px 16px;background:var(--ice);border-radius:6px;margin-top:18px}
 .result{margin-top:24px;border:2px solid var(--navy);border-radius:6px;padding:22px 18px;text-align:center}
 .result .n{font-size:46px;line-height:1.2;font-weight:900;font-style:italic;color:var(--orange);font-variant-numeric:tabular-nums}
@@ -88,10 +89,12 @@ dialog{border:0;border-radius:10px;padding:0;width:min(92vw,400px);color:var(--i
 dialog::backdrop{background:rgba(8,36,95,.78)}
 .pop{padding:28px 22px 22px;text-align:center}
 .pop .hd{font-size:21px;font-weight:800;color:var(--navy)}
-.ticket{position:relative;margin:16px auto;height:132px;border-radius:6px;overflow:hidden;background:var(--ice);display:grid;place-content:center}
-.ticket b{font-size:60px;line-height:1;font-weight:900;font-style:italic;color:var(--orange);font-variant-numeric:tabular-nums}
-.ticket small{font-size:17px;font-weight:700;color:var(--navy);margin:6px 0}
-.ticket canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ticket{position:relative;margin:16px auto;height:156px;border-radius:6px;overflow:hidden;background:var(--ice);display:grid;place-content:center}
+.ticket b{display:block;font-size:60px;line-height:1;font-weight:900;font-style:italic;color:var(--orange);font-variant-numeric:tabular-nums}
+.ticket small{display:block;font-size:17px;font-weight:700;color:var(--navy);margin:6px 0}
+.ticket canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;transition:opacity .45s}
+.swap{display:grid}.swap>div{grid-area:1/1}.swap .off{visibility:hidden}
+.plain{border:0;background:none;color:var(--navy);font:inherit;text-decoration:underline;padding:12px;min-height:44px;cursor:pointer}
 .pop .fine{font-size:14px;color:var(--soft);margin:12px 0 18px}
 footer{text-align:center;color:var(--soft);font-size:13px;padding:0 20px 32px}
 @media(min-width:900px){
@@ -132,9 +135,10 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:0 20px 32px}
   </div></div>
   <div class="wrap">
     <h2>活動內容</h2>
-    <p class="lead">2026/11/1～2027/1/20，於 KOMBO 官方 <strong>LINE、IG、FB、Threads</strong> 直接向我們購買 <strong>K3／K5+／K5 整箱</strong>，即可登記 <strong>$200 刮刮樂一張</strong>！</p>
+    <p class="lead">2026/11/1～2027/1/20，於 KOMBO 官方 <strong>LINE、IG、FB、Threads</strong> 直接向我們購買或預訂 <strong>K3／K5+／K5 整箱</strong>，即可登記 <strong>$200 刮刮樂一張</strong>！</p>
     <ul class="facts">
       <li><span>整箱</span><strong>50 筒，須一次購買，可混搭</strong></li>
+      <li><span>登記資格</span><strong>須先完成購買或預訂，才能登記</strong></li>
       <li><span>數量</span><strong>限量 88 張，送完提早結束</strong></li>
       <li><span>開放登記</span><strong>2027/1/6 00:00</strong></li>
     </ul>
@@ -144,9 +148,10 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:0 20px 32px}
         <li>每人限一張；合買一箱、分寄不同地址，仍只算一份，請由一位代表登記</li>
         <li>請於 1/22 前補齊收件資料，逾期視同放棄</li></ul>
       <h3>尚未購買的球友</h3><ul>
-        <li>請於 1/20 前完成登記並向小編預訂，我們會私訊告知預計到貨時間</li>
+        <li>請先私訊小編完成預訂，再到網站登記；登記時還沒預訂者，將取消該筆登記</li>
+        <li>預訂後，我們會私訊告知預計到貨時間</li>
         <li>到貨通知後 3 日內須完成付款並安排寄出，逾期由候補遞補</li>
-        <li>1/20 後才到貨的預訂，同樣符合資格</li></ul>
+        <li>1/20 前已完成預訂和登記者，即使 1/20 後才到貨，也符合資格</li></ul>
       <h3>寄送方式</h3><ul>
         <li>已出貨：刮刮樂另外寄送</li>
         <li>尚未出貨：刮刮樂隨貨附贈</li>
@@ -169,10 +174,12 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:0 20px 32px}
 <section id="v-join" hidden><div class="wrap">
   <h2>我要登記</h2>
   <div id="join-closed" class="note" role="status">讀取中…</div>
+  <p class="need">還沒購買或預訂整箱嗎？請先<a href="https://lin.ee/qXH4Kfq" target="_blank" rel="noopener">私訊 LINE 小編預訂</a>，再回來登記。</p>
   <form id="f-join" hidden novalidate>
     <label class="f">收件人姓名<input type="text" name="name" autocomplete="name" maxlength="30" required></label>
     <label class="f">手機號碼<input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" placeholder="09 開頭，共 10 碼" required><span class="hint" data-ph></span></label>
     <div class="checks">
+      <label class="ck"><input type="checkbox" name="ordered"><span>我已購買或預訂 K3／K5+／K5 整箱（50 筒）</span></label>
       <label class="ck"><input type="checkbox" name="age"><span>我已年滿 18 歲</span></label>
       <label class="ck"><input type="checkbox" name="privacy"><span>我同意本活動蒐集及使用我的個人資料</span></label>
       <details class="priv"><summary>查看個資說明</summary><ul>
@@ -236,14 +243,15 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:0 20px 32px}
 </main>
 
 <dialog id="pop" aria-labelledby="pop-hd"><div class="pop">
-  <p class="hd" id="pop-hd"></p>
-  <div class="ticket"><small id="pop-kind"></small><b id="pop-n"></b><small id="pop-tail">登記</small><canvas id="pop-foil"></canvas></div>
-  <p id="pop-tx"></p>
-  <p class="fine">實際資格以小編核對訂單後為準<br>建議先截圖保存</p>
-  <button class="btn" id="pop-ok">OK，繼續填寫</button>
+  <p class="hd" id="pop-hd" aria-live="polite"></p>
+  <div class="ticket"><div id="pop-in"><small id="pop-kind"></small><b id="pop-n"></b><small id="pop-tail">登記</small></div><canvas id="pop-foil" aria-hidden="true"></canvas></div>
+  <div class="swap">
+    <div id="pop-before"><p>用手指在上面刮一刮！</p><p class="fine">順位已經保留，慢慢刮沒關係</p><button type="button" class="plain" id="pop-skip">不方便刮？直接看順位</button></div>
+    <div id="pop-after"><p id="pop-tx"></p><p class="fine">實際資格以小編核對訂單後為準<br>建議先截圖保存</p><button type="button" class="btn" id="pop-ok">OK，繼續填寫</button></div>
+  </div>
 </div></dialog>
 
-<script src="config.js"></script>
+<script src="config.js?v=1.0.3"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s), K=window.KOMBO||{};
@@ -266,7 +274,7 @@ async function rpc(fn,body,tries=6){
     finally{clearTimeout(t)}
   }
 }
-const MSG={bad_name:"請填寫完整姓名（至少 2 個字）。",bad_phone:"手機號碼須為 09 開頭，共 10 碼。",need_agree:"請勾選兩個確認項目。",
+const MSG={bad_name:"請填寫完整姓名（至少 2 個字）。",bad_phone:"手機號碼須為 09 開頭，共 10 碼。",need_agree:"請勾選所有確認項目。",
  duplicate:"這組姓名和電話已經登記過了。請到「查詢順位」查看，或到「補填資訊」繼續填寫。",
  full:"本次登記已額滿，感謝大家熱情支持！",closed:"登記時間已結束，感謝大家熱情支持！",not_open:"還沒開放登記，請稍候再送出。",
  not_found:"找不到這筆登記。請確認姓名和電話跟登記時填的一樣。",cancelled:"這筆登記已取消。如有疑問，請私訊官方 LINE @kombo2023。",
@@ -304,8 +312,9 @@ const fmt=t=>new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",year:"numer
 function paint(){
   const p=phase(),k=p+(S?S.count+S.open_at+S.total_cap:"")+loadErr,cta=$("#cta"),jc=$("#join-closed");
   if(k!==shown){shown=k;
-    const left=S?Math.max(0,S.main_quota-S.count):0,wl=S?Math.max(0,S.total_cap-Math.max(S.count,S.main_quota)):0;
-    const seats=left?`<p class="left">正取剩餘<b>${left}</b>名</p>`:`<p class="left">正取已滿，候補剩餘<b>${wl}</b>名</p>`;
+    const left=S?S.main_quota-S.count:0;
+    const st=left<=0?["正取已滿，候補登記中","現在登記會排入候補"]:left<=20?["正取名額即將額滿！",""]:["火熱登記中！",`限量 ${S.main_quota} 名`];
+    const seats=`<p class="left"><b>${st[0]}</b>${st[1]}</p>`;
     if(p==="load")cta.innerHTML='<p class="when">2027/1/6 00:00 開放登記</p>';
     if(p==="before")cta.innerHTML=`<p class="when">${fmt(S.open_at)} 開放登記</p><div class="count" role="timer"></div>`;
     if(p==="open")cta.innerHTML=seats+'<a class="btn" href="#join">我要登記</a>';
@@ -313,7 +322,7 @@ function paint(){
     $("#f-join").hidden=p!=="open";jc.hidden=false;
     jc.innerHTML=p==="load"?(loadErr?"暫時連不上登記系統，正在自動重新連線…":"讀取中…"):
       p==="before"?`<strong>還沒開放登記</strong><br>${fmt(S.open_at)} 準時開放，時間到這裡會自動出現表單，不用重新整理。<div class="count"></div>`:
-      p==="open"?(left?`正取剩餘 <strong>${left}</strong> 名`:`正取已滿，現在登記為候補，剩餘 <strong>${wl}</strong> 名`):
+      p==="open"?`<strong>${st[0]}</strong>${st[1]?"<br>"+st[1]:""}`:
       `<strong>${p==="full"?"本次登記已額滿":"登記時間已結束"}</strong><br>感謝大家熱情支持！已登記的朋友仍可查詢順位和補填資訊。`;
   }
   if(p==="before"){const h=countHTML();document.querySelectorAll(".count").forEach(e=>e.innerHTML=h)}
@@ -343,7 +352,7 @@ const idOK=f=>okName(f.name.value)&&okPhone(f.phone.value);
 
 /* ---------- 登記 ---------- */
 let req=null;
-wire("#f-join",f=>idOK(f)&&f.age.checked&&f.privacy.checked,async f=>{
+wire("#f-join",f=>idOK(f)&&f.ordered.checked&&f.age.checked&&f.privacy.checked,async f=>{
   const name=f.name.value.trim(),phone=digits(f.phone.value),id=name+phone;
   if(!req||req.id!==id)req={id,u:uuid()};
   const body={p_name:name,p_phone:phone,p_age:true,p_privacy:true,p_request:req.u,p_key:testKey};
@@ -353,14 +362,22 @@ wire("#f-join",f=>idOK(f)&&f.age.checked&&f.privacy.checked,async f=>{
   me={name,phone,rank:r};store.set("me",me);req=null;f.reset();filled=false;
   popup(r);refresh();
 });
+let revealPop=()=>{};
 function popup(r){
-  const w=r.kind==="wait",n=w?r.wait_no:r.seq;
-  $("#pop-hd").textContent=w?"感謝您的參與！":"恭喜您 🥳";
+  const w=r.kind==="wait",n=w?r.wait_no:r.seq,c=$("#pop-foil"),B=$("#pop-before"),A=$("#pop-after"),inn=$("#pop-in");
+  $("#pop-hd").textContent="登記成功！刮開看看您是第幾位";
   $("#pop-kind").hidden=!w;$("#pop-tail").hidden=w;$("#pop-kind").textContent="您目前是候補";
   $("#pop-n").textContent=`第 ${n} 位`;
   $("#pop-tx").textContent=w?"先別急著離開！請填完以下資訊，若有名額釋出，我們會依序與您聯絡～":"先別急著離開！填完以下資訊，才能將刮刮樂送到您手中～";
-  $("#pop").showModal();autoScratch();
+  B.className="";A.className="off";inn.setAttribute("aria-hidden","true");
+  c.style.opacity=1;c.style.pointerEvents="";
+  $("#pop").showModal();$("#pop").scrollTop=0;
+  let done=false;
+  revealPop=()=>{if(done)return;done=true;c.style.opacity=0;c.style.pointerEvents="none";inn.removeAttribute("aria-hidden");
+    $("#pop-hd").textContent=w?"感謝您的參與！":"恭喜您 🥳";B.className="off";A.className="";$("#pop-ok").focus({preventScroll:true})};
+  scratch(c,foil(c,"刮這裡"),44,revealPop);
 }
+$("#pop-skip").onclick=()=>revealPop();
 $("#pop-ok").onclick=()=>$("#pop").close();
 $("#pop").addEventListener("close",()=>{location.hash==="#fill"?route():location.hash="#fill"});
 
@@ -410,27 +427,25 @@ wire("#f-fill",()=>true,async f=>{
 });
 
 /* ---------- 刮刮效果 ---------- */
-const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function foil(c,text){
   const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;
   const x=c.getContext("2d");x.scale(d,d);x.fillStyle="#B9C4DA";x.fillRect(0,0,w,h);
   x.strokeStyle="#A6B3CD";x.lineWidth=5;for(let i=-h;i<w;i+=14){x.beginPath();x.moveTo(i,h);x.lineTo(i+h*.55,0);x.stroke()}
   x.fillStyle="#08245F";x.font='800 20px "PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif';x.textAlign="center";x.textBaseline="middle";x.fillText(text,w/2,h/2);
   x.globalCompositeOperation="destination-out";x.lineCap=x.lineJoin="round";return x}
-(function(){const c=$("#foil"),x=foil(c,"刮刮看");let on=false,px,py,dist=0;x.lineWidth=20;{const w=c.clientWidth;x.beginPath();[[.5,.1],[.62,.2],[.38,.27],[.7,.33],[.3,.37]].forEach(([a,b],i)=>x[i?"lineTo":"moveTo"](a*w,b*w));x.stroke()}x.lineWidth=34;
+function scratch(c,x,size,onDone){
+  let on=false,px,py,k=0;x.lineWidth=size;
   const at=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  c.onpointerdown=e=>{on=true;[px,py]=at(e);c.setPointerCapture(e.pointerId)};
-  c.onpointermove=e=>{if(!on)return;const[a,b]=at(e);x.beginPath();x.moveTo(px,py);x.lineTo(a,b);x.stroke();dist+=Math.hypot(a-px,b-py);px=a;py=b;if(dist>850){c.style.transition="opacity .5s";c.style.opacity=0;c.style.pointerEvents="none"}};
-  c.onpointerup=c.onpointercancel=()=>on=false})();
-function autoScratch(){
-  const c=$("#pop-foil");c.style.display="";if(calm){c.style.display="none";return}
-  const x=foil(c,"KOMBO 2027"),w=c.clientWidth,h=c.clientHeight,n=9,pts=[];x.lineWidth=40;
-  for(let i=0;i<=n;i++)pts.push([w*i/n+(i%2?18:-18),i%2?h+6:-6]);
-  let t0;requestAnimationFrame(function step(t){t0??=t;const p=Math.min((t-t0-350)/1100,1);
-    if(p>0){const s=p*n;x.beginPath();x.moveTo(...pts[0]);for(let i=1;i<=n;i++){if(i<=s)x.lineTo(...pts[i]);else{const k=s-(i-1);x.lineTo(pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k);break}}x.stroke()}
-    if(p<1)requestAnimationFrame(step);else c.style.display="none"});
-  setTimeout(()=>c.style.display="none",2500);
+  const cleared=()=>{const d=x.getImageData(0,0,c.width,c.height).data;let a=0,t=0;for(let i=3;i<d.length;i+=4*97){t++;if(d[i]<128)a++}return a/t};
+  const check=()=>{if(cleared()>.45){on=false;onDone()}};
+  const line=(a,b)=>{x.beginPath();x.moveTo(px,py);x.lineTo(a,b);x.stroke();px=a;py=b};
+  c.onpointerdown=e=>{on=true;[px,py]=at(e);try{c.setPointerCapture(e.pointerId)}catch{}line(px+.1,py)};
+  c.onpointermove=e=>{if(!on)return;line(...at(e));if(++k%8===0)check()};
+  c.onpointerup=c.onpointercancel=()=>{if(on){on=false;check()}};
 }
+(function(){const c=$("#foil"),x=foil(c,"刮刮看"),w=c.clientWidth;x.lineWidth=20;
+  x.beginPath();[[.5,.1],[.62,.2],[.38,.27],[.7,.33],[.3,.37]].forEach(([a,b],i)=>x[i?"lineTo":"moveTo"](a*w,b*w));x.stroke();
+  scratch(c,x,38,()=>{c.style.transition="opacity .5s";c.style.opacity=0;c.style.pointerEvents="none"})})();
 route();refresh();
 </script>
 </body>

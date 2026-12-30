@@ -2,5 +2,5 @@
 window.KOMBO = {
   url: "https://rztjtfqerlkuyqfhbaqc.supabase.co",
   key: "sb_publishable_I0dhKSSqvs7tiCAnTp0TUA_jcrJtxpb",
-  version: "v1.0.1"
+  version: "v1.0.3"
 };
