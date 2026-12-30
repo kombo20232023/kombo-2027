@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KOMBO 2027 新年刮刮樂</title>
+<meta name="description" content="購買 K3／K5+／K5 整箱，登記 $200 刮刮樂一張，限量 88 張。2027/1/6 00:00 開放登記。">
+<meta name="theme-color" content="#0C3488">
+<link rel="icon" href="logo.png">
+<style>
+:root{--navy:#0C3488;--deep:#08245F;--orange:#D84B16;--ice:#EDF1FA;--ink:#14213D;--soft:#53607C;--line:#C9D3E8;--ok:#14693F;--bad:#B3261E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0}
+[hidden]{display:none!important}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.top{background:#fff;display:flex;justify-content:center;padding:10px 0 8px}
+.top img{height:56px;width:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);display:grid;grid-template-columns:repeat(4,1fr)}
+nav a{color:#fff;text-decoration:none;text-align:center;padding:13px 0 10px;font-size:16px;white-space:nowrap}
+nav a span{display:inline-block;padding-bottom:5px;border-bottom:3px solid transparent}
+nav a[aria-current] span{border-color:#FF7A45;font-weight:700}
+nav a:focus-visible{outline-offset:-4px}
+.testbar{background:#FFE3D6;color:#7A2606;text-align:center;padding:8px 16px;font-size:14px;font-weight:600}
+.wrap{max-width:640px;margin:0 auto;padding:28px 20px 64px}
+/* 主視覺 */
+.hero{background:var(--navy);color:#fff;padding:32px 20px 36px;overflow:hidden}
+.hero-in{max-width:640px;margin:0 auto;display:grid;justify-items:center;text-align:center}
+.hero h1{font-size:clamp(34px,10vw,52px);line-height:1.2;font-weight:900;letter-spacing:.02em}
+.hero .sub{margin-top:8px;font-size:17px}
+.dia{position:relative;width:284px;height:284px;margin:18px 0 14px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#DEC18C;touch-action:none;user-select:none;-webkit-user-select:none}
+.dia .in{position:absolute;inset:12px;clip-path:inherit;background:#B14D4C;color:#F3DDB0;text-align:center;padding-top:47px}
+.dia img{display:block;width:118px;height:auto;margin:0 auto 5px;pointer-events:none}
+.dia b,.dia small{display:block;font-family:Georgia,"Songti TC","Noto Serif TC","Noto Serif CJK TC",serif;font-weight:700;white-space:nowrap}
+.dia b{font-size:17px;line-height:1.25}
+.dia small{font-size:15px;line-height:1.25;letter-spacing:.08em}
+.dia canvas{position:absolute;inset:12px;width:260px;height:260px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);cursor:grab}
+.count{display:flex;gap:10px;justify-content:center;margin-top:10px;font-variant-numeric:tabular-nums}
+.count div{min-width:58px;text-align:center}
+.count b{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.count span{font-size:14px}
+.when{font-size:17px;font-weight:700}
+.left{font-size:17px}.left b{font-size:30px;font-weight:900;padding:0 4px;font-variant-numeric:tabular-nums}
+.btn{display:inline-block;width:100%;border:0;border-radius:6px;background:var(--orange);color:#fff;font-family:inherit;font-weight:700;font-size:18px;line-height:1.4;padding:14px 20px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{background:#DCE2EE;color:#5A6680;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.hero .btn{margin-top:18px;max-width:320px}
+/* 內文 */
+h2{font-size:25px;line-height:1.35;font-weight:900;color:var(--navy)}
+.lead{margin-top:12px}
+.facts{list-style:none;padding:0;margin:18px 0 0;border-top:2px solid var(--navy)}
+.facts li{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts span{color:var(--soft)}
+.facts strong{font-weight:700}
+details.more{margin-top:20px}
+details.more>summary{list-style:none;cursor:pointer;text-align:center;color:var(--navy);font-weight:700;padding:12px;background:var(--ice);border-radius:6px}
+summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";display:inline-block;width:8px;height:8px;margin-left:10px;border:solid;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+details.more[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.rules h3{font-size:18px;color:var(--navy);margin:24px 0 6px}
+.rules ul{padding-left:1.2em}.rules li{margin:5px 0}.rules li::marker{color:var(--orange)}
+.ask{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.ask .btn{margin-top:12px}
+/* 表單 */
+form{margin-top:22px;display:grid;gap:20px}
+label.f{display:grid;gap:6px;font-weight:700}
+label.f small,.hint{font-weight:400;color:var(--soft);font-size:14px;line-height:1.5}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);padding:12px 14px;border:1.5px solid #8090B2;border-radius:6px;background:#fff;min-height:50px;appearance:none;-webkit-appearance:none}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230C3488' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:40px}
+textarea{min-height:84px;resize:vertical}
+.hint.bad{color:var(--bad);font-weight:600}.hint.good{color:var(--ok);font-weight:600}
+.checks{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:14px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.ck input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--orange);flex:none}
+.priv{font-size:14px;line-height:1.7;background:var(--ice);border-radius:6px;padding:4px 14px}
+.priv summary{cursor:pointer;color:var(--navy);font-weight:700;padding:8px 0;list-style:none;text-decoration:underline}
+.priv ul{padding:0 0 10px 1.2em}
+.msg{padding:12px 14px;border-left:4px solid var(--bad);background:#FCEDEB;font-weight:600}
+.note{padding:14px 16px;background:var(--ice);border-radius:6px;margin-top:18px}
+.result{margin-top:24px;border:2px solid var(--navy);border-radius:6px;padding:22px 18px;text-align:center}
+.result .n{font-size:46px;line-height:1.2;font-weight:900;font-style:italic;color:var(--orange);font-variant-numeric:tabular-nums}
+.result .btn{margin-top:14px}
+.big{text-align:center;padding-top:12px}.big p{margin-top:14px}.big .btn{margin-top:22px}
+/* 順位視窗 */
+dialog{border:0;border-radius:10px;padding:0;width:min(92vw,400px);color:var(--ink);background:#fff;max-height:92dvh;overflow:auto}
+dialog::backdrop{background:rgba(8,36,95,.78)}
+.pop{padding:28px 22px 22px;text-align:center}
+.pop .hd{font-size:21px;font-weight:800;color:var(--navy)}
+.ticket{position:relative;margin:16px auto;height:132px;border-radius:6px;overflow:hidden;background:var(--ice);display:grid;place-content:center}
+.ticket b{font-size:60px;line-height:1;font-weight:900;font-style:italic;color:var(--orange);font-variant-numeric:tabular-nums}
+.ticket small{font-size:17px;font-weight:700;color:var(--navy);margin:6px 0}
+.ticket canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pop .fine{font-size:14px;color:var(--soft);margin:12px 0 18px}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:0 20px 32px}
+@media(min-width:900px){
+ body{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+ .side{border-right:1px solid var(--line)}
+ .side-in{position:sticky;top:0}
+ .top{padding:32px 0 24px}.top img{height:120px}
+ nav{position:static;display:block;background:none;padding:0 16px}
+ nav a{display:block;color:var(--ink);text-align:left;padding:12px 16px;border-radius:6px;margin-bottom:4px;font-size:17px}
+ nav a span{border:0;padding:0}
+ nav a[aria-current]{background:var(--navy);color:#fff}
+ .hero{padding:52px 40px}.hero-in{max-width:820px;grid-template-columns:1fr 320px;text-align:left;justify-items:start;column-gap:40px}
+ .hero .dia{grid-column:2;grid-row:1/span 3;width:320px;height:320px;margin:0;align-self:center}
+ .dia canvas{width:296px;height:296px}.dia .in{padding-top:54px}.dia img{width:136px}.dia b{font-size:19px}.dia small{font-size:17px}
+ .hero h1{align-self:end}.count{justify-content:flex-start}.cta{margin-top:26px;width:100%}
+ .wrap{padding-top:40px}
+}
+@media(max-width:899px){.side{display:contents}.side-in{display:contents}.cta{width:100%}}
+@media(max-width:350px){nav a{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="side"><div class="side-in">
+  <header class="top"><img src="logo.png" alt="KOMBO" width="464" height="543"></header>
+  <nav aria-label="主選單">
+    <a href="#info"><span>活動內容</span></a><a href="#join"><span>我要登記</span></a><a href="#query"><span>查詢順位</span></a><a href="#fill"><span>補填資訊</span></a>
+  </nav>
+</div></div>
+<main>
+<div class="testbar" id="testbar" hidden>預演模式：這裡的登記都是測試，不會計入正式順位</div>
+
+<section id="v-info">
+  <div class="hero"><div class="hero-in">
+    <h1>2027<br>新年刮刮樂</h1>
+    <p class="sub">買整箱 K3／K5+／K5，登記送 $200 刮刮樂</p>
+    <div class="dia" aria-hidden="true"><div class="in"><img src="goat.png" alt=""><b>Forever Young</b><small>2027</small></div><canvas id="foil"></canvas></div>
+    <div class="cta" id="cta"><p class="when">2027/1/6 00:00 開放登記</p></div>
+  </div></div>
+  <div class="wrap">
+    <h2>活動內容</h2>
+    <p class="lead">2026/11/1～2027/1/20，於 KOMBO 官方 <strong>LINE、IG、FB、Threads</strong> 直接向我們購買 <strong>K3／K5+／K5 整箱</strong>，即可登記 <strong>$200 刮刮樂一張</strong>！</p>
+    <ul class="facts">
+      <li><span>整箱</span><strong>50 筒，須一次購買，可混搭</strong></li>
+      <li><span>數量</span><strong>限量 88 張，送完提早結束</strong></li>
+      <li><span>開放登記</span><strong>2027/1/6 00:00</strong></li>
+    </ul>
+    <details class="more"><summary>查看更多</summary><div class="rules">
+      <h3>登記方式</h3><ul>
+        <li>依登記順序，非購買順序；正取 88 位，額滿後開放候補</li>
+        <li>每人限一張；合買一箱、分寄不同地址，仍只算一份，請由一位代表登記</li>
+        <li>請於 1/22 前補齊收件資料，逾期視同放棄</li></ul>
+      <h3>尚未購買的球友</h3><ul>
+        <li>請於 1/20 前完成登記並向小編預訂，我們會私訊告知預計到貨時間</li>
+        <li>到貨通知後 3 日內須完成付款並安排寄出，逾期由候補遞補</li>
+        <li>1/20 後才到貨的預訂，同樣符合資格</li></ul>
+      <h3>寄送方式</h3><ul>
+        <li>已出貨：刮刮樂另外寄送</li>
+        <li>尚未出貨：刮刮樂隨貨附贈</li>
+        <li>候補者的商品會先寄出，遞補成功後再另寄刮刮樂</li></ul>
+      <h3>資格說明</h3><ul>
+        <li>僅限透過以上四個官方管道直接購買；其他賣場、通路或經銷商購買者，恕不符合資格</li>
+        <li>因缺貨而分批出貨的整箱訂單，也符合資格</li>
+        <li>因缺貨改買其他球款，或不確定資格者，請於 1/6 前私訊確認</li>
+        <li>登記成功不等於確定獲得，實際資格以小編核對訂單後為準</li></ul>
+      <h3>注意事項</h3><ul>
+        <li>參與本活動者須年滿 18 歲</li>
+        <li>刮刮樂隨機寄出，不可選號</li>
+        <li>慷柏體育保有本活動最終解釋權</li></ul>
+    </div></details>
+    <div class="ask"><p>不確定自己符不符合資格？私訊官方 LINE：<strong>@kombo2023</strong></p>
+      <a class="btn ghost" href="https://lin.ee/qXH4Kfq" target="_blank" rel="noopener">用 LINE 問小編</a></div>
+  </div>
+</section>
+
+<section id="v-join" hidden><div class="wrap">
+  <h2>我要登記</h2>
+  <div id="join-closed" class="note" role="status">讀取中…</div>
+  <form id="f-join" hidden novalidate>
+    <label class="f">收件人姓名<input type="text" name="name" autocomplete="name" maxlength="30" required></label>
+    <label class="f">手機號碼<input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" placeholder="09 開頭，共 10 碼" required><span class="hint" data-ph></span></label>
+    <div class="checks">
+      <label class="ck"><input type="checkbox" name="age"><span>我已年滿 18 歲</span></label>
+      <label class="ck"><input type="checkbox" name="privacy"><span>我同意本活動蒐集及使用我的個人資料</span></label>
+      <details class="priv"><summary>查看個資說明</summary><ul>
+        <li>蒐集單位：慷柏有限公司（KOMBO 慷柏體育）</li>
+        <li>用途：本活動的登記、資格核對、聯絡與寄送</li>
+        <li>項目：姓名、電話、地址、購買平台、平台名稱或帳號、購買狀態</li>
+        <li>使用期間：至 2027/4/30，期滿刪除</li>
+        <li>使用地區與對象：台灣；由慷柏有限公司、協助寄送的物流業者，以及網站資料庫服務商（主機可能位於海外）處理</li>
+        <li>使用方式：以電子或書面方式處理，不作其他行銷用途</li>
+        <li>您可以私訊官方 LINE @kombo2023，要求查詢、閱覽、複製、補充、更正、停止使用或刪除您的資料</li>
+        <li>您可以選擇不提供，但將無法參加本活動</li></ul></details>
+    </div>
+    <div class="msg" role="alert" hidden></div>
+    <button class="btn" disabled>送出登記</button>
+  </form>
+</div></section>
+
+<section id="v-query" hidden><div class="wrap">
+  <h2>查詢順位</h2><p class="lead">請輸入登記時填寫的姓名和手機號碼。</p>
+  <form id="f-query" novalidate>
+    <label class="f">姓名<input type="text" name="name" autocomplete="name" maxlength="30"></label>
+    <label class="f">手機號碼<input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" placeholder="09 開頭，共 10 碼"><span class="hint" data-ph></span></label>
+    <div class="msg" role="alert" hidden></div>
+    <button class="btn" disabled>查詢順位</button>
+  </form>
+  <div id="q-result" role="status"></div>
+</div></section>
+
+<section id="v-fill" hidden><div class="wrap">
+  <div id="fill-gate">
+    <h2>補填資訊</h2><p class="lead">拿到順位後還沒填完收件資料？輸入登記時的姓名和手機號碼，就可以繼續填。</p>
+    <form id="f-gate" novalidate>
+      <label class="f">姓名<input type="text" name="name" autocomplete="name" maxlength="30"></label>
+      <label class="f">手機號碼<input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" placeholder="09 開頭，共 10 碼"><span class="hint" data-ph></span></label>
+      <div class="msg" role="alert" hidden></div>
+      <button class="btn" disabled>繼續填寫</button>
+    </form>
+  </div>
+  <div id="fill-main" hidden>
+    <h2>填寫收件資料</h2><p class="lead" id="fill-who"></p>
+    <form id="f-fill" novalidate>
+      <label class="f">收件人姓名<input type="text" name="name" autocomplete="name" maxlength="30"><small>已帶入登記資料，收件人不同可以直接修改</small></label>
+      <label class="f">收件人手機<input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national"><span class="hint" data-ph></span></label>
+      <label class="f">收件地址<textarea name="address" autocomplete="street-address" maxlength="150" placeholder="例如：新北市○○區○○路 1 號 2 樓"></textarea></label>
+      <label class="f">您在哪裡跟我們購買？<select name="platform"><option value="">請選擇</option><option>LINE</option><option>IG</option><option>FB</option><option>Threads</option></select></label>
+      <label class="f" id="handle-l" hidden><span id="handle-t"></span><input type="text" name="handle" maxlength="60" autocapitalize="none" autocomplete="off"><small>小編才知道要私訊誰，也比較好找到您的訂單</small></label>
+      <label class="f">目前的購買狀態<select name="purchase"><option value="">請選擇</option><option value="received">已收到商品</option><option value="paid">已付款，等待出貨</option><option value="preorder">已預訂，尚未付款</option></select></label>
+      <div class="msg" role="alert" hidden></div>
+      <button class="btn">送出收件資料</button>
+    </form>
+  </div>
+  <div id="fill-done" class="big" hidden>
+    <h2 tabindex="-1">感謝您的參與！</h2>
+    <p>登記統計完成後，我們會儘速與您聯絡，安排後續事宜，還請您耐心等候。</p>
+    <p>感謝您一直以來的支持，2027 年也請多多指教！</p>
+    <div class="result" id="done-rank"></div>
+    <a class="btn ghost" href="#info">回活動內容</a>
+  </div>
+</div></section>
+<footer>慷柏有限公司 KOMBO 慷柏體育　<span id="ver"></span></footer>
+</main>
+
+<dialog id="pop" aria-labelledby="pop-hd"><div class="pop">
+  <p class="hd" id="pop-hd"></p>
+  <div class="ticket"><small id="pop-kind"></small><b id="pop-n"></b><small id="pop-tail">登記</small><canvas id="pop-foil"></canvas></div>
+  <p id="pop-tx"></p>
+  <p class="fine">實際資格以小編核對訂單後為準<br>建議先截圖保存</p>
+  <button class="btn" id="pop-ok">OK，繼續填寫</button>
+</div></dialog>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), K=window.KOMBO||{};
+const testKey=new URLSearchParams(location.search).get("test")||null;
+const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,"0")).join("");return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,"$1-$2-$3-$4-")};
+$("#ver").textContent=K.version||"";
+
+/* ---------- 連線：人多塞車時自動重試，不會重複登記 ---------- */
+async function rpc(fn,body,tries=6){
+  for(let i=0;;i++){
+    const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
+    try{
+      const r=await fetch(K.url+"/rest/v1/rpc/"+fn,{method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json",apikey:K.key,Authorization:"Bearer "+K.key},body:JSON.stringify(body)});
+      if(r.ok)return await r.json();
+      if(r.status<500&&r.status!==429&&r.status!==408)i=99;
+      throw Error("HTTP "+r.status);
+    }catch(e){if(i>=tries-1)throw e;await sleep(400*2**Math.min(i,3)+Math.random()*600)}
+    finally{clearTimeout(t)}
+  }
+}
+const MSG={bad_name:"請填寫完整姓名（至少 2 個字）。",bad_phone:"手機號碼須為 09 開頭，共 10 碼。",need_agree:"請勾選兩個確認項目。",
+ duplicate:"這組姓名和電話已經登記過了。請到「查詢順位」查看，或到「補填資訊」繼續填寫。",
+ full:"本次登記已額滿，感謝大家熱情支持！",closed:"登記時間已結束，感謝大家熱情支持！",not_open:"還沒開放登記，請稍候再送出。",
+ not_found:"找不到這筆登記。請確認姓名和電話跟登記時填的一樣。",cancelled:"這筆登記已取消。如有疑問，請私訊官方 LINE @kombo2023。",
+ sent:"刮刮樂已寄出，無法再修改資料。如有問題，請私訊官方 LINE @kombo2023。",
+ fill_closed:"補填資料的時間已結束。請私訊官方 LINE @kombo2023。",bad_address:"請填寫完整地址（含縣市、路名、門牌）。",bad_handle:"請填寫您在該平台的名稱或帳號。",bad_choice:"請選擇購買平台和購買狀態。"};
+const NET="目前連線人數較多，還沒送出成功。請再按一次，不會重複登記。";
+
+/* ---------- 選單 ---------- */
+const views=["info","join","query","fill"];
+let me=store.get("me"), filled=false;
+function route(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"info";
+  views.forEach(x=>$("#v-"+x).hidden=x!==v);
+  document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  if(v==="fill"&&!filled)showFill();
+  if(v!=="fill"&&filled){filled=false;me=null;store.del("me")}
+  scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+
+/* ---------- 開放時間、名額 ---------- */
+let S=null,offset=0,loadErr=false;
+const now=()=>Date.now()+offset;
+async function refresh(){
+  try{const a=Date.now(),s=await rpc("get_state",{p_key:testKey},3),b=Date.now();
+    offset=Date.parse(s.now)-(a+b)/2;S=s;loadErr=false;$("#testbar").hidden=!s.test}
+  catch{loadErr=true}
+  paint();
+}
+const phase=()=>!S?"load":S.count>=S.total_cap?"full":S.test?"open":now()<Date.parse(S.open_at)?"before":now()>=Date.parse(S.close_at)?"closed":"open";
+let shown="";
+function countHTML(){const s=Math.max(0,Math.ceil((Date.parse(S.open_at)-now())/1000));
+  return [[Math.floor(s/86400),"天"],[Math.floor(s/3600)%24,"時"],[Math.floor(s/60)%60,"分"],[s%60,"秒"]].map(([n,u])=>`<div><b>${String(n).padStart(2,"0")}</b><span>${u}</span></div>`).join("")}
+const fmt=t=>new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(t));
+function paint(){
+  const p=phase(),k=p+(S?S.count+S.open_at+S.total_cap:"")+loadErr,cta=$("#cta"),jc=$("#join-closed");
+  if(k!==shown){shown=k;
+    const left=S?Math.max(0,S.main_quota-S.count):0,wl=S?Math.max(0,S.total_cap-Math.max(S.count,S.main_quota)):0;
+    const seats=left?`<p class="left">正取剩餘<b>${left}</b>名</p>`:`<p class="left">正取已滿，候補剩餘<b>${wl}</b>名</p>`;
+    if(p==="load")cta.innerHTML='<p class="when">2027/1/6 00:00 開放登記</p>';
+    if(p==="before")cta.innerHTML=`<p class="when">${fmt(S.open_at)} 開放登記</p><div class="count" role="timer"></div>`;
+    if(p==="open")cta.innerHTML=seats+'<a class="btn" href="#join">我要登記</a>';
+    if(p==="full"||p==="closed")cta.innerHTML=`<p class="when">${p==="full"?"本次登記已額滿":"登記時間已結束"}<br>感謝大家熱情支持！</p><a class="btn" href="#query">查詢我的順位</a>`;
+    $("#f-join").hidden=p!=="open";jc.hidden=false;
+    jc.innerHTML=p==="load"?(loadErr?"暫時連不上登記系統，正在自動重新連線…":"讀取中…"):
+      p==="before"?`<strong>還沒開放登記</strong><br>${fmt(S.open_at)} 準時開放，時間到這裡會自動出現表單，不用重新整理。<div class="count"></div>`:
+      p==="open"?(left?`正取剩餘 <strong>${left}</strong> 名`:`正取已滿，現在登記為候補，剩餘 <strong>${wl}</strong> 名`):
+      `<strong>${p==="full"?"本次登記已額滿":"登記時間已結束"}</strong><br>感謝大家熱情支持！已登記的朋友仍可查詢順位和補填資訊。`;
+  }
+  if(p==="before"){const h=countHTML();document.querySelectorAll(".count").forEach(e=>e.innerHTML=h)}
+}
+setInterval(paint,500);
+(function poll(){setTimeout(async()=>{if(!document.hidden)await refresh();poll()},(loadErr||!S?5000:18000)+Math.random()*7000)})();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+
+/* ---------- 表單共用 ---------- */
+const digits=v=>{let d=v.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\D/g,"");return d.startsWith("886")?"0"+d.slice(3).replace(/^0/,""):d};
+const okPhone=v=>/^09\d{8}$/.test(digits(v)), okName=v=>v.replace(/\s/g,"").length>=2;
+function phoneHint(f){const v=f.phone.value,d=digits(v),h=f.querySelector("[data-ph]");let t="",c="";
+  if(v.trim()){if(!d)t="請輸入數字",c="bad";else if(!"09".startsWith(d.slice(0,2)))t="手機號碼要以 09 開頭",c="bad";
+    else if(d.length<10)t=`目前 ${d.length} 碼，還少 ${10-d.length} 碼`,c="bad";else if(d.length>10)t=`目前 ${d.length} 碼，多了 ${d.length-10} 碼`,c="bad";else t="號碼格式正確",c="good"}
+  h.textContent=t;h.className="hint "+c}
+const err=(f,t)=>{const m=f.querySelector(".msg");m.textContent=t||"";m.hidden=!t;if(t)m.scrollIntoView({block:"nearest"})};
+function wire(sel,valid,go){
+  const f=$(sel),b=f.querySelector("button"),label=b.textContent;let busy=false;
+  const upd=()=>{phoneHint(f);if(!busy)b.disabled=!valid(f)};
+  f.addEventListener("input",()=>{err(f);upd()});f.addEventListener("change",upd);
+  f.addEventListener("submit",async e=>{e.preventDefault();if(busy||!valid(f))return;
+    busy=true;b.disabled=true;b.textContent="送出中，請稍候…";err(f);
+    try{await go(f)}catch{err(f,NET)}
+    busy=false;b.textContent=label;upd()});
+  f.upd=upd;upd();return f}
+const idOK=f=>okName(f.name.value)&&okPhone(f.phone.value);
+
+/* ---------- 登記 ---------- */
+let req=null;
+wire("#f-join",f=>idOK(f)&&f.age.checked&&f.privacy.checked,async f=>{
+  const name=f.name.value.trim(),phone=digits(f.phone.value),id=name+phone;
+  if(!req||req.id!==id)req={id,u:uuid()};
+  const body={p_name:name,p_phone:phone,p_age:true,p_privacy:true,p_request:req.u,p_key:testKey};
+  let r=await rpc("register_entry",body);
+  for(let i=0;i<4&&r.code==="not_open"&&phase()==="open";i++){await sleep(500);r=await rpc("register_entry",body)}
+  if(!r.ok){err(f,MSG[r.code]||NET);if(r.code!=="duplicate")refresh();return}
+  me={name,phone,rank:r};store.set("me",me);req=null;f.reset();filled=false;
+  popup(r);refresh();
+});
+function popup(r){
+  const w=r.kind==="wait",n=w?r.wait_no:r.seq;
+  $("#pop-hd").textContent=w?"感謝您的參與！":"恭喜您 🥳";
+  $("#pop-kind").hidden=!w;$("#pop-tail").hidden=w;$("#pop-kind").textContent="您目前是候補";
+  $("#pop-n").textContent=`第 ${n} 位`;
+  $("#pop-tx").textContent=w?"先別急著離開！請填完以下資訊，若有名額釋出，我們會依序與您聯絡～":"先別急著離開！填完以下資訊，才能將刮刮樂送到您手中～";
+  $("#pop").showModal();autoScratch();
+}
+$("#pop-ok").onclick=()=>$("#pop").close();
+$("#pop").addEventListener("close",()=>{location.hash==="#fill"?route():location.hash="#fill"});
+
+/* ---------- 查詢 ---------- */
+const rankHTML=r=>r.kind==="cancelled"?`<p>${r.masked}</p><p><strong>${MSG.cancelled}</strong></p>`:
+  `<p>${r.masked}</p><p class="n">${r.kind==="main"?"正取":"候補"}第 ${r.kind==="main"?r.seq:r.wait_no} 位</p>${r.promoted?"<p>恭喜！您已由候補遞補為正取</p>":""}`;
+const safe=r=>({...r,masked:String(r.masked).replace(/[<>&"]/g,"")});
+wire("#f-query",idOK,async f=>{
+  $("#q-result").innerHTML="";
+  const name=f.name.value.trim(),phone=digits(f.phone.value),r=await rpc("lookup_entry",{p_name:name,p_phone:phone,p_key:testKey});
+  if(!r.ok)return err(f,MSG[r.code]||NET);
+  const x=safe(r);
+  $("#q-result").innerHTML=`<div class="result">${rankHTML(x)}${x.kind==="cancelled"?"":x.filled?'<p>收件資料已填寫完成</p>':'<p>還沒填寫收件資料，請於 1/22 前補齊</p><a class="btn" href="#fill">前往補填</a>'}</div>`;
+  me={name,phone,rank:r};store.set("me",me);filled=false;
+});
+
+/* ---------- 補填 ---------- */
+function showFill(){
+  const m=me&&me.rank&&me.rank.kind!=="cancelled"&&!me.rank.filled;
+  $("#fill-gate").hidden=!!m;$("#fill-main").hidden=!m;$("#fill-done").hidden=true;
+  if(m)openFill();
+}
+function openFill(){
+  const f=$("#f-fill"),r=me.rank;$("#fill-gate").hidden=true;$("#fill-main").hidden=false;
+  if(f.dataset.who!==me.name+me.phone){f.reset();f.name.value=me.name;f.phone.value=me.phone;f.dataset.who=me.name+me.phone;handle()}
+  $("#fill-who").textContent=`您是${r.kind==="main"?"正取":"候補"}第 ${r.kind==="main"?r.seq:r.wait_no} 位。`+(r.filled?"您之前已填過資料，重新送出會以新的資料為準。":"");
+  f.upd();
+}
+wire("#f-gate",idOK,async f=>{
+  const name=f.name.value.trim(),phone=digits(f.phone.value),r=await rpc("lookup_entry",{p_name:name,p_phone:phone,p_key:testKey});
+  if(!r.ok)return err(f,MSG[r.code]||NET);
+  if(r.kind==="cancelled")return err(f,MSG.cancelled);
+  me={name,phone,rank:r};store.set("me",me);f.reset();openFill();scrollTo(0,0);
+});
+function handle(){const f=$("#f-fill"),p=f.platform.value;$("#handle-l").hidden=!p;
+  $("#handle-t").textContent=p==="LINE"?"您在 LINE 的名稱":p==="FB"?"您在 FB 的名稱":p?`您的 ${p} 帳號`:"";
+  f.handle.placeholder=p==="LINE"||p==="FB"?"例如：小胖🏸":"例如：@kombo_fan"}
+$("#f-fill").platform.addEventListener("change",handle);
+const fillWhy=f=>!okName(f.name.value)?"bad_name":!okPhone(f.phone.value)?"bad_phone":f.address.value.trim().length<8?"bad_address":!f.platform.value?"bad_choice":!f.handle.value.trim()?"bad_handle":!f.purchase.value?"bad_choice":"";
+wire("#f-fill",()=>true,async f=>{
+  const w=fillWhy(f);if(w)return err(f,MSG[w]);
+  const r=await rpc("submit_details",{p_name:me.name,p_phone:me.phone,p_rcpt_name:f.name.value.trim(),p_rcpt_phone:digits(f.phone.value),p_address:f.address.value.trim(),p_platform:f.platform.value,p_handle:f.handle.value.trim(),p_purchase:f.purchase.value,p_key:testKey});
+  if(!r.ok)return err(f,MSG[r.code]||NET);
+  filled=true;me=null;store.del("me");f.reset();delete f.dataset.who;
+  $("#fill-main").hidden=true;$("#fill-done").hidden=false;$("#done-rank").innerHTML=rankHTML(safe(r));
+  scrollTo(0,0);$("#fill-done h2").focus({preventScroll:true});
+});
+
+/* ---------- 刮刮效果 ---------- */
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function foil(c,text){
+  const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;
+  const x=c.getContext("2d");x.scale(d,d);x.fillStyle="#B9C4DA";x.fillRect(0,0,w,h);
+  x.strokeStyle="#A6B3CD";x.lineWidth=5;for(let i=-h;i<w;i+=14){x.beginPath();x.moveTo(i,h);x.lineTo(i+h*.55,0);x.stroke()}
+  x.fillStyle="#08245F";x.font='800 20px "PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif';x.textAlign="center";x.textBaseline="middle";x.fillText(text,w/2,h/2);
+  x.globalCompositeOperation="destination-out";x.lineCap=x.lineJoin="round";return x}
+(function(){const c=$("#foil"),x=foil(c,"刮刮看");let on=false,px,py,dist=0;x.lineWidth=20;{const w=c.clientWidth;x.beginPath();[[.5,.1],[.62,.2],[.38,.27],[.7,.33],[.3,.37]].forEach(([a,b],i)=>x[i?"lineTo":"moveTo"](a*w,b*w));x.stroke()}x.lineWidth=34;
+  const at=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  c.onpointerdown=e=>{on=true;[px,py]=at(e);c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(!on)return;const[a,b]=at(e);x.beginPath();x.moveTo(px,py);x.lineTo(a,b);x.stroke();dist+=Math.hypot(a-px,b-py);px=a;py=b;if(dist>850){c.style.transition="opacity .5s";c.style.opacity=0;c.style.pointerEvents="none"}};
+  c.onpointerup=c.onpointercancel=()=>on=false})();
+function autoScratch(){
+  const c=$("#pop-foil");c.style.display="";if(calm){c.style.display="none";return}
+  const x=foil(c,"KOMBO 2027"),w=c.clientWidth,h=c.clientHeight,n=9,pts=[];x.lineWidth=40;
+  for(let i=0;i<=n;i++)pts.push([w*i/n+(i%2?18:-18),i%2?h+6:-6]);
+  let t0;requestAnimationFrame(function step(t){t0??=t;const p=Math.min((t-t0-350)/1100,1);
+    if(p>0){const s=p*n;x.beginPath();x.moveTo(...pts[0]);for(let i=1;i<=n;i++){if(i<=s)x.lineTo(...pts[i]);else{const k=s-(i-1);x.lineTo(pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k);break}}x.stroke()}
+    if(p<1)requestAnimationFrame(step);else c.style.display="none"});
+  setTimeout(()=>c.style.display="none",2500);
+}
+route();refresh();
+</script>
+</body>
+</html>

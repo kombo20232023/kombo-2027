@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>KOMBO 刮刮樂後台</title><link rel="icon" href="logo.png">
+<style>
+:root{--navy:#0C3488;--orange:#C9420F;--ice:#EDF1FA;--ink:#14213D;--soft:#53607C;--line:#C9D3E8;--bad:#B3261E}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+header{background:var(--navy);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:19px;margin:0}h2{font-size:19px;margin:0 0 12px;color:var(--navy)}
+main{max-width:960px;margin:0 auto;padding:16px 16px 60px}
+button,.b{font:inherit;font-weight:700;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:8px 14px;cursor:pointer;min-height:44px}
+button.p{background:var(--navy);color:#fff}button.d{border-color:var(--bad);color:var(--bad)}header button{border-color:#fff;background:none;color:#fff}
+button:disabled{opacity:.5}
+input,select,textarea{font:inherit;width:100%;padding:9px 12px;border:1.5px solid #8090B2;border-radius:6px;min-height:46px;background:#fff;color:var(--ink)}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}label>*{font-weight:400;font-size:16px}
+.login{max-width:360px;margin:40px auto;display:grid;gap:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}[aria-pressed=true]{background:var(--navy);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 0;border-top:2px solid var(--navy);border-bottom:1px solid var(--line)}
+.stats b{font-size:22px;margin-left:6px;font-variant-numeric:tabular-nums}
+.tools{display:grid;gap:10px;margin:14px 0}.row{display:flex;flex-wrap:wrap;gap:8px}
+@media(min-width:700px){.tools{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr 1fr}}
+.item{border-bottom:1px solid var(--line)}.item>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto;gap:2px 10px;padding:12px 2px;align-items:center}
+summary::-webkit-details-marker{display:none}
+.no{font-size:24px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums;grid-row:1/3}
+.who{font-weight:700;overflow-wrap:anywhere}.sub{grid-column:2/4;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:1px 8px;background:var(--ice);color:var(--navy);margin-right:4px;white-space:nowrap}
+.tag.w{background:#FFE3D6;color:#7A2606}.tag.g{background:#DDF1E5;color:#0F5030}.tag.x{background:#E7E7EA;color:#444}
+.item.off .who,.item.off .no{color:#6B7280;text-decoration:line-through}
+.edit{background:var(--ice);padding:14px;border-radius:6px;margin-bottom:14px;display:grid;gap:12px}
+.edit .wide{grid-column:1/-1}.meta{font-size:14px;color:var(--soft)}
+.panel{margin-top:32px;border-top:2px solid var(--navy);padding-top:16px;display:grid;gap:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:6px;max-width:90vw;z-index:9}
+.empty{padding:32px 0;text-align:center;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><h1>KOMBO 刮刮樂後台</h1><button id="out" hidden>登出</button></header>
+<main>
+<form class="login" id="login" hidden><h2>登入</h2>
+  <label>Email<input type="email" name="email" autocomplete="username" required></label>
+  <label>密碼<input type="password" name="pw" autocomplete="current-password" required></label>
+  <button class="p">登入</button><p id="lerr" role="alert" style="color:var(--bad);font-weight:700;margin:0"></p></form>
+<div id="app" hidden>
+  <div class="seg"><button data-t="0" aria-pressed="true">正式登記</button><button data-t="1" aria-pressed="false">預演資料</button></div>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <label>搜尋<input type="search" id="q" placeholder="姓名、電話、平台帳號、順位"></label>
+    <label>顯示<select id="flt">
+      <option value="all">全部（依順位）</option><option value="main">正取</option><option value="wait">候補</option>
+      <option value="nofill">還沒填收件資料</option><option value="dup">疑似重複</option>
+      <option value="sep">另外寄送（已收到商品）</option><option value="with">隨貨附贈（尚未出貨）</option>
+      <option value="s:pending">待核對</option><option value="s:waiting">等待到貨／付款</option><option value="s:verified">已核對</option><option value="s:sent">已寄出</option><option value="s:cancelled">已取消</option></select></label>
+  </div>
+  <div class="row"><button id="reload">重新整理</button><button id="csv">匯出目前名單</button><button id="add">手動新增</button></div>
+  <div id="list" style="margin-top:12px"></div>
+  <form class="panel" id="set"><h2>開放設定（台灣時間）</h2>
+    <div class="tools"><label>開放登記<input type="datetime-local" name="open" required></label><label>登記截止<input type="datetime-local" name="close" required></label>
+    <label>補填截止<input type="datetime-local" name="fill" required></label><label>登記人數上限（含候補）<input type="number" name="cap" min="88" max="5000" required></label></div>
+    <span class="meta">正取固定 88 位。改了時間，活動內容頁的文字不會跟著變，請另外修改。</span>
+    <button class="p">儲存設定</button></form>
+  <div class="panel"><h2>預演</h2><span class="meta">用這個連結可以在開放前先走一遍流程。預演和正式登記完全分開，正式順位一定從第 1 位開始。連結請不要公開。</span>
+    <input id="tlink" readonly aria-label="預演連結"><div class="row"><button id="copy">複製預演連結</button><button id="clr" class="d">清空預演資料</button></div></div>
+</div></main>
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),K=window.KOMBO,esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let ses=null,test=false,D=null;const open=new Set();
+try{ses=JSON.parse(localStorage.getItem("k_admin"))}catch{}
+const keep=()=>{try{ses?localStorage.setItem("k_admin",JSON.stringify(ses)):localStorage.removeItem("k_admin")}catch{}};
+const PUR={received:"已收到商品",paid:"已付款，等待出貨",preorder:"已預訂，尚未付款"},ST={pending:"待核對",waiting:"等待到貨／付款",verified:"已核對",sent:"已寄出",cancelled:"已取消"};
+const ship=e=>e.purchase_status==="received"?"另外寄送":e.purchase_status?"隨貨附贈":"";
+const rank=e=>e.kind==="cancelled"?"已取消":e.kind==="main"?(e.promoted?"遞補正取":"正取"):"候補 "+e.wait_no;
+const time=t=>t?new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(new Date(t)):"";
+let tt;function toast(m){$("#toast").textContent=m;$("#toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("#toast").hidden=true,3500)}
+async function auth(type,body){const r=await fetch(`${K.url}/auth/v1/token?grant_type=${type}`,{method:"POST",headers:{"Content-Type":"application/json",apikey:K.key},body:JSON.stringify(body)});
+  if(!r.ok)throw Error(r.status>=500||r.status===429?"net":"login");const j=await r.json();ses={a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in-60)*1000};keep()}
+let renewing=null;
+async function rpc(fn,body={}){
+  if(Date.now()>ses.x){renewing??=auth("refresh_token",{refresh_token:ses.r}).finally(()=>renewing=null);await renewing}
+  const r=await fetch(`${K.url}/rest/v1/rpc/${fn}`,{method:"POST",headers:{"Content-Type":"application/json",apikey:K.key,Authorization:"Bearer "+ses.a},body:JSON.stringify(body)});
+  if(r.status===401)throw Error("login");if(r.status===403)throw Error("admin");if(!r.ok)throw Error("net");return r.json()}
+const ERR={login:"登入已過期，請重新登入。",admin:"這個帳號沒有後台權限。",net:"連線失敗，請再試一次。"};
+function fail(e){const k=ERR[e.message]?e.message:"net";if(k!=="net"){ses=null;keep();show();$("#lerr").textContent=ERR[k]}else toast(ERR.net)}
+function show(){$("#login").hidden=!!ses;$("#app").hidden=$("#out").hidden=!ses}
+$("#login").onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button");b.disabled=true;$("#lerr").textContent="";
+  try{await auth("password",{email:f.email.value.trim(),password:f.pw.value});f.reset();show();await load(true)}catch(x){ses=null;$("#lerr").textContent=x.message==="login"?"Email 或密碼不正確。":ERR.net}b.disabled=false};
+$("#out").onclick=()=>{ses=null;keep();D=null;$("#list").innerHTML="";show()};
+const tw=t=>new Date(Date.parse(t)+288e5).toISOString().slice(0,16);
+async function load(first){try{D=await rpc("admin_list",{p_test:test});paint();
+  if(first){const s=D.settings,f=$("#set");f.open.value=tw(s.open_at);f.elements.close.value=tw(s.close_at);f.fill.value=tw(s.fill_deadline);f.cap.value=s.total_cap;
+    $("#tlink").value=new URL("index.html?test="+s.rehearsal_key,location.href).href}}catch(e){fail(e)}}
+function rows(){const f=$("#flt").value,q=$("#q").value.trim().toLowerCase();return D.entries.filter(e=>{
+  const live=e.status!=="cancelled";
+  const a=f==="all"||f===e.kind||(f==="nofill"&&live&&!e.filled)||(f==="dup"&&live&&(e.dup_phone||e.dup_name))||(f==="sep"&&live&&ship(e)==="另外寄送")||(f==="with"&&live&&ship(e)==="隨貨附贈")||f==="s:"+e.status;
+  return a&&(!q||String(e.seq)===q||[e.reg_name,e.reg_phone,e.rcpt_name,e.rcpt_phone,e.handle,e.note].some(v=>String(v||"").toLowerCase().includes(q)))})}
+const opt=(o,v,blank)=>(blank?'<option value="">未填</option>':"")+Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?" selected":""}>${t}</option>`).join("");
+const PF={LINE:"LINE",IG:"IG",FB:"FB",Threads:"Threads"};
+function paint(){
+  const E=D.entries,n=f=>E.filter(f).length,live=e=>e.status!=="cancelled";
+  $("#stats").innerHTML=[["總登記",`${E.length}／${D.settings.total_cap}`],["正取",n(e=>e.kind==="main")],["候補",n(e=>e.kind==="wait")],["未填資料",n(e=>live(e)&&!e.filled)],["已寄出",n(e=>e.status==="sent")]].map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join("");
+  const R=rows();
+  $("#list").innerHTML=R.length?R.map(e=>`<details class="item${e.status==="cancelled"?" off":""}" data-id="${e.id}"${open.has(e.id)?" open":""}><summary>
+   <span class="no">${e.seq}</span><span class="who">${esc(e.reg_name)}</span><span class="tag ${e.status==="cancelled"?"x":["verified","sent"].includes(e.status)?"g":""}">${ST[e.status]}</span>
+   <span class="sub"><span class="tag ${e.kind==="main"?"g":e.kind==="wait"?"w":"x"}">${rank(e)}</span>${e.status!=="cancelled"&&(e.dup_phone||e.dup_name)?`<span class="tag w">⚠️ 疑似重複：${[e.dup_phone&&"同電話",e.dup_name&&"同姓名"].filter(Boolean).join("、")}</span>`:""}${e.filled?`${esc(e.platform||"")} ${esc(e.handle||"")}　${ship(e)}`:'<span class="tag w">未填資料</span>'}</span></summary>
+   <form class="edit g2"><span class="meta wide">登記電話 ${esc(e.reg_phone)}　登記時間 ${time(e.created_at)}${e.filled_at?`　填寫時間 ${time(e.filled_at)}`:""}${e.source==="admin"?"　手動新增":""}</span>
+    <label>處理狀態<select name="status">${opt(ST,e.status)}</select></label><label>購買狀態<select name="purchase_status">${opt(PUR,e.purchase_status,1)}</select></label>
+    <label>收件人<input name="rcpt_name" maxlength="30" value="${esc(e.rcpt_name)}"></label><label>收件電話<input name="rcpt_phone" inputmode="numeric" value="${esc(e.rcpt_phone)}"></label>
+    <label class="wide">地址<input name="address" maxlength="150" value="${esc(e.address)}"></label>
+    <label>購買平台<select name="platform">${opt(PF,e.platform,1)}</select></label><label>平台名稱／帳號<input name="handle" maxlength="60" value="${esc(e.handle)}"></label>
+    <label class="wide">備註（只有後台看得到）<textarea name="note" maxlength="500" rows="2">${esc(e.note)}</textarea></label>
+    <div class="row wide"><button class="p">儲存</button><button type="button" class="d" data-erase>刪除個資</button></div></form></details>`).join(""):`<p class="empty">${E.length?"沒有符合條件的登記":"還沒有人登記"}</p>`}
+$("#list").addEventListener("toggle",e=>{const i=e.target.dataset?.id;if(i)e.target.open?open.add(i):open.delete(i)},true);
+$("#list").onsubmit=async e=>{e.preventDefault();const f=e.target,id=f.closest("details").dataset.id,cur=D.entries.find(x=>x.id===id),p={};
+  for(const[k,v]of new FormData(f))if(v!==(cur[k]??""))p[k]=v;
+  if(!Object.keys(p).length)return toast("沒有變更");
+  if(p.rcpt_phone&&!/^09\d{8}$/.test(p.rcpt_phone))return toast("收件電話須為 09 開頭，共 10 碼");
+  if(p.status==="cancelled"&&!confirm(`取消第 ${cur.seq} 位「${cur.reg_name}」？\n後面的候補會自動往前遞補。`))return;
+  f.querySelector(".p").disabled=true;try{await rpc("admin_update",{p_id:id,p_patch:p});open.delete(id);toast("已儲存");await load()}catch(x){f.querySelector(".p").disabled=false;fail(x)}};
+$("#list").onclick=async e=>{if(!("erase"in e.target.dataset))return;const id=e.target.closest("details").dataset.id,c=D.entries.find(x=>x.id===id);
+  if(!confirm(`永久刪除第 ${c.seq} 位「${c.reg_name}」的個資？\n這筆會同時取消，刪除後無法復原。`))return;
+  try{await rpc("admin_erase",{p_id:id});toast("已刪除個資");await load()}catch(x){fail(x)}};
+$("#q").oninput=$("#flt").onchange=()=>D&&paint();$("#reload").onclick=async()=>{await load();toast("已更新")};
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{test=b.dataset.t==="1";document.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));open.clear();load()});
+$("#add").onclick=async()=>{const name=prompt((test?"【預演】":"")+"收件人姓名");if(!name)return;const phone=prompt("手機號碼（09 開頭，共 10 碼）");if(!phone)return;
+  try{const r=await rpc("admin_add",{p_name:name,p_phone:phone.replace(/\D/g,""),p_test:test});toast(r.ok?`已新增為第 ${r.seq} 位`:({duplicate:"這組姓名和電話已經登記過",bad_phone:"手機號碼格式不正確",bad_name:"姓名至少 2 個字"})[r.code]);load()}catch(x){fail(x)}};
+$("#csv").onclick=()=>{const H=["順位","名次","登記姓名","登記電話","收件人","收件電話","地址","購買平台","平台名稱／帳號","購買狀態","寄送方式","處理狀態","疑似重複","備註","登記時間","填寫時間"];
+  const c=v=>{v=String(v??"");if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},ph=v=>v?`"=""${v.replace(/\D/g,"")}"""`:'""';
+  const L=rows().map(e=>[c(e.seq),c(rank(e)),c(e.reg_name),ph(e.reg_phone),c(e.rcpt_name),ph(e.rcpt_phone),c(e.address),c(e.platform),c(e.handle),c(PUR[e.purchase_status]),c(ship(e)),c(ST[e.status]),c([e.dup_phone&&"同電話",e.dup_name&&"同姓名"].filter(Boolean).join("、")),c(e.note),c(time(e.created_at)),c(time(e.filled_at))].join(","));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[H.map(c).join(","),...L].join("\r\n")],{type:"text/csv"}));a.download=`KOMBO刮刮樂${test?"_預演":""}_${tw(new Date().toISOString()).slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+$("#set").onsubmit=async e=>{e.preventDefault();const f=e.target,z=v=>v+":00+08:00";if(!confirm("確定要更改正式的開放設定？"))return;
+  try{const r=await rpc("admin_settings",{p_open:z(f.open.value),p_close:z(f.elements.close.value),p_fill:z(f.fill.value),p_cap:+f.cap.value});toast(r.ok?"設定已儲存":r.code==="bad_time"?"時間順序不對：開放 → 截止 → 補填截止":"人數上限不能少於 88");load(true)}catch(x){fail(x)}};
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#tlink").value);toast("已複製")}catch{$("#tlink").select();toast("請長按連結複製")}};
+$("#clr").onclick=async()=>{if(!confirm("清空所有預演資料？正式登記不受影響。"))return;try{const r=await rpc("admin_clear_test");toast(`已清空 ${r.deleted} 筆預演資料`);load()}catch(x){fail(x)}};
+show();if(ses)load(true);
+</script>
+</body></html>
